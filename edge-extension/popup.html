@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专注力管理助手</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 350px;
+      min-height: 400px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      overflow: hidden;
+    }
+    
+    .container {
+      padding: 20px;
+      position: relative;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    
+    .logo {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    
+    .connection-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      font-size: 12px;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff4757;
+    }
+    
+    .status-dot.connected {
+      background: #2ed573;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+    
+    .status-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+    
+    .status-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+    
+    .status-text {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    
+    .status-detail {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    
+    .countdown {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 10px 0;
+      color: #ffd700;
+    }
+    
+    .connection-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff4757;
+      animation: pulse 2s infinite;
+    }
+    
+    .status-dot.connected {
+      background: #2ed573;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+    
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .btn.primary {
+      background: rgba(255, 255, 255, 0.9);
+      color: #667eea;
+    }
+    
+    .btn.primary:hover {
+      background: white;
+    }
+    
+    .blocked-sites {
+      margin-top: 15px;
+    }
+    
+    .blocked-sites-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+    
+    .site-list {
+      max-height: 100px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    
+    .site-item {
+      font-size: 12px;
+      padding: 4px 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    
+    .site-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+    
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🎯</div>
+      <div class="title">专注力管理助手</div>
+      <div class="subtitle">Edge扩展版本</div>
+    </div>
+    
+    <div class="connection-status">
+      <div class="status-dot" id="connectionDot"></div>
+      <span id="connectionText">连接中...</span>
+    </div>
+    
+    <div class="status-card">
+      <div class="status-icon" id="statusIcon">⏸️</div>
+      <div class="status-text" id="statusText">专注模式未开启</div>
+      <div class="status-detail" id="statusDetail">点击Electron应用开始专注</div>
+      <div class="countdown hidden" id="countdown">00:00</div>
+    </div>
+    
+    <div class="actions">
+      <button class="btn primary" id="openElectronBtn">打开Electron应用</button>
+      <button class="btn" id="refreshBtn">刷新连接</button>
+    </div>
+    
+    <div class="blocked-sites hidden" id="blockedSites">
+      <div class="blocked-sites-title">当前阻止的网站:</div>
+      <div class="site-list" id="siteList"></div>
+    </div>
+    
+    <div class="footer">
+      与Electron应用联动使用
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
